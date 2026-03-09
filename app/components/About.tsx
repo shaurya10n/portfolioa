@@ -11,7 +11,7 @@ const interests = [
   },
   {
     title: "Hiking",
-    desc: "Love nature and exploringnew places",
+    desc: "Love nature and exploring new places",
     image: "/assets/images/hike.jpeg",
   },
   {
