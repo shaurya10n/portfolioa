@@ -6,50 +6,47 @@ import Image from "next/image";
 const experiences = [
   {
     company: "VVDN Technologies",
-    role: "Software Engineer Intern",
+    role: "Software Engineer Intern (AI/ML)",
     date: "June 2025 – Aug 2025",
     logo: "/assets/images/vvdn.jpg",
     points: [
       <>
-        Built <span className="font-bold text-white">agentic workflow</span> platform to analyze router device logs, reducing anomaly detection time from hours to minutes as proof-of-concept for expansion to other IoT devices
+        Built <span className="font-bold text-white">agentic workflow</span> platform using <span className="font-bold text-white">LangGraph</span> state machine with conditional routing to analyze router logs, reducing anomaly detection time from hours to minutes
       </>,
       <>
-        Developed <span className="font-bold text-white">RAG pipeline</span> with <span className="font-bold text-white">Vector DB</span> for rapid querying across router manuals and telemetry records
+        Developed <span className="font-bold text-white">RAG pipeline</span> with <span className="font-bold text-white">pgvector</span> and <span className="font-bold text-white">BERT</span> classifier (85% accuracy) for querying router manuals and telemetry, filtering ~98% of logs before LLM calls and reducing manual triage by 45%
       </>,
       <>
-        Designed <span className="font-bold text-white">Python-based</span> backend APIs and event-driven architecture, deployed on <span className="font-bold text-white">Google Cloud Platform</span> using <span className="font-bold text-white">Docker</span> with automated <span className="font-bold text-white">CI/CD pipelines</span>
-      </>,
-      <>
-        Integrated <span className="font-bold text-white">Transformer models</span> with <span className="font-bold text-white">prompt engineering</span>, achieving 85% log classification accuracy and reducing manual triage by 45%
+        Designed <span className="font-bold text-white">FastAPI</span> microservices deployed on <span className="font-bold text-white">GCP Cloud Run</span> via <span className="font-bold text-white">Docker</span>, using <span className="font-bold text-white">GCP Pub/Sub</span> event queues and automated <span className="font-bold text-white">CI/CD</span> pipelines
       </>,
     ],
   },
   {
-    company: "Michigan State University",
-    role: "Undergraduate Research Assistant",
+    company: "College of Engineering — Michigan State University",
+    role: "Undergraduate Research Intern (Data Engineering)",
     date: "May 2024 – Aug 2024",
     logo: "/assets/images/msu.png",
     points: [
       <>
-        Implemented an automated pipeline in <span className="font-bold text-white">Python (pandas, scikit-learn)</span> for Nano Biosensors Lab, reducing spectroscopic data processing time from Excel files by 95%
+        Built automated <span className="font-bold text-white">Python</span> pipeline (<span className="font-bold text-white">pandas, scikit-learn, openpyxl</span>) processing spectroscopic Excel data with wavelength ratio analysis and peak detection algorithms, cutting processing time by 95%
       </>,
       <>
-        Applied <span className="font-bold text-white">K-means clustering, statistical analysis</span>, and interactive <span className="font-bold text-white">data visualization</span> through <span className="font-bold text-white">SciPy, NumPy,</span> and <span className="font-bold text-white">openpyxl</span> to enhance interpretation of experimental data
+        Applied <span className="font-bold text-white">K-means clustering</span> and statistical analysis (<span className="font-bold text-white">SciPy, NumPy</span>) with interactive data visualizations to enhance interpretation of experimental biosensor data
       </>,
     ],
   },
   {
-    company: "Geniemode",
-    role: "Software Development Intern",
+    company: "Geniemode (Tech Startup)",
+    role: "Software Engineer Intern (Fullstack)",
     date: "May 2023 – Aug 2023",
     logo: "/assets/images/geniemode.png",
     points: [
       "Collaborated with 6-person development team to enhance global supply chain platform serving 10+ enterprise clients, including Zara and H&M, by implementing 5+ new features and optimizing existing workflows",
       <>
-        Optimized backend operations with <span className="font-bold text-white">Node.js </span>through database query improvements and caching strategies, reducing API response times by 40%, and deployed on <span className="font-bold text-white">AWS</span> to improve scalability and system reliability
+        Optimized backend operations with <span className="font-bold text-white">Node.js</span> through database query improvements and caching strategies, reducing API response times by 40%, and deployed on <span className="font-bold text-white">AWS</span> to improve scalability and system reliability
       </>,
       <>
-        Improved platform user experience through <span className="font-bold text-white">React Native</span> features, reducing order placement time by 30% and enabling real-time tracking for 500+ daily orders
+        Implemented the mobile order tracking interface using <span className="font-bold text-white">React Native</span>, enabling clients to view live shipment updates for 500+ daily orders
       </>,
     ],
   },
