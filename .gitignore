@@ -21,6 +21,7 @@
 /build
 
 # misc
+resume.md
 .DS_Store
 *.pem
 

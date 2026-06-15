@@ -11,13 +11,16 @@ const experiences = [
     logo: "/assets/images/vvdn.jpg",
     points: [
       <>
-        Built <span className="font-bold text-white">agentic workflow</span> platform using <span className="font-bold text-white">LangGraph</span> state machine with conditional routing to analyze router logs, reducing anomaly detection time from hours to minutes
+        Inherited existing log ingestion layer, taking primary responsibility for building processing microservices and <span className="font-bold text-white">AI orchestration</span>
       </>,
       <>
-        Developed <span className="font-bold text-white">RAG pipeline</span> with <span className="font-bold text-white">pgvector</span> and <span className="font-bold text-white">BERT</span> classifier (85% accuracy) for querying router manuals and telemetry, filtering ~98% of logs before LLM calls and reducing manual triage by 45%
+        Built <span className="font-bold text-white">agentic workflow</span> platform using <span className="font-bold text-white">LangGraph</span> state machine with conditional routing to analyze router logs, reducing anomaly detection time from hours to minutes and accelerating issue diagnosis for engineers
       </>,
       <>
-        Designed <span className="font-bold text-white">FastAPI</span> microservices deployed on <span className="font-bold text-white">GCP Cloud Run</span> via <span className="font-bold text-white">Docker</span>, using <span className="font-bold text-white">GCP Pub/Sub</span> event queues and automated <span className="font-bold text-white">CI/CD</span> pipelines
+        Developed <span className="font-bold text-white">RAG pipeline</span> with <span className="font-bold text-white">PostgreSQL/pgvector</span> and <span className="font-bold text-white">BERT classifier</span> (85% accuracy) for SQL-backed retrieval over router manuals and telemetry, filtering 98% of noisy logs before LLM calls, reducing manual triage by 45%, and lowering projected inference costs by an estimated $15K+/month
+      </>,
+      <>
+        Designed <span className="font-bold text-white">FastAPI</span> microservices deployed on <span className="font-bold text-white">GCP Cloud Run</span> via <span className="font-bold text-white">Docker</span>, using <span className="font-bold text-white">GCP Pub/Sub</span> event queues and automated <span className="font-bold text-white">CI/CD pipelines</span> to support scalable, real-time log processing
       </>,
     ],
   },
@@ -28,10 +31,10 @@ const experiences = [
     logo: "/assets/images/msu.png",
     points: [
       <>
-        Built automated <span className="font-bold text-white">Python</span> pipeline (<span className="font-bold text-white">pandas, scikit-learn, openpyxl</span>) processing spectroscopic Excel data with wavelength ratio analysis and peak detection algorithms, cutting processing time by 95%
+        Built automated <span className="font-bold text-white">Python</span> pipeline (<span className="font-bold text-white">pandas, scikit-learn, openpyxl</span>) processing spectroscopic Excel data with wavelength ratio analysis and peak detection, cutting processing time by 95% and reducing analysis from hours to minutes
       </>,
       <>
-        Applied <span className="font-bold text-white">K-means clustering</span> and statistical analysis (<span className="font-bold text-white">SciPy, NumPy</span>) with interactive data visualizations to enhance interpretation of experimental biosensor data
+        Applied <span className="font-bold text-white">K-means clustering</span> and <span className="font-bold text-white">statistical analysis</span> (<span className="font-bold text-white">SciPy, NumPy</span>) with interactive data visualizations to accelerate interpretation of biosensor experiments and improve identification of meaningful signal patterns
       </>,
     ],
   },
@@ -41,12 +44,12 @@ const experiences = [
     date: "May 2023 – Aug 2023",
     logo: "/assets/images/geniemode.png",
     points: [
-      "Collaborated with 6-person development team to enhance global supply chain platform serving 10+ enterprise clients, including Zara and H&M, by implementing 5+ new features and optimizing existing workflows",
+      "Collaborated with 6-person development team to enhance global supply chain platform serving 10+ enterprise clients, including Zara and H&M, by implementing 5+ features that streamlined client workflows and platform usability",
       <>
-        Optimized backend operations with <span className="font-bold text-white">Node.js</span> through database query improvements and caching strategies, reducing API response times by 40%, and deployed on <span className="font-bold text-white">AWS</span> to improve scalability and system reliability
+        Optimized backend operations with <span className="font-bold text-white">Node.js</span> through database query improvements and caching strategies, reducing API response times by 40%; deployed on <span className="font-bold text-white">AWS</span> to improve scalability and responsiveness for high-volume enterprise users
       </>,
       <>
-        Implemented the mobile order tracking interface using <span className="font-bold text-white">React Native</span>, enabling clients to view live shipment updates for 500+ daily orders
+        Implemented mobile order tracking interface using <span className="font-bold text-white">React Native</span>, enabling clients to monitor live shipment status across 500+ daily orders and reducing dependency on manual status checks
       </>,
     ],
   },
