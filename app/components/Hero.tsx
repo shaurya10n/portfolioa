@@ -73,16 +73,20 @@ export default function Hero() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.2 }}
-            className="relative w-80 md:w-96 aspect-[4/5]"
+            whileHover={{ y: -10 }}
+            className="relative w-80 md:w-96 aspect-[4/5] group cursor-pointer"
           >
-            <div className="absolute inset-0 rounded-2xl border border-white/10" />
-            <div className="absolute inset-4 rounded-xl border border-white/5" />
-            <div className="relative w-full h-full rounded-2xl overflow-hidden">
+            {/* Subtle glow effect behind */}
+            <div className="absolute -inset-4 bg-white/5 rounded-[2rem] opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
+            
+            <div className="absolute inset-0 rounded-2xl border border-white/10 transition-colors duration-500 group-hover:border-white/30" />
+            <div className="absolute inset-4 rounded-xl border border-white/5 transition-all duration-500 group-hover:scale-[1.02] group-hover:border-white/20" />
+            <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl">
               <Image
                 src="/assets/images/Headshot.png"
                 alt="Shauryaveer Narwal"
                 fill
-                className="object-cover"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 priority
               />
             </div>
