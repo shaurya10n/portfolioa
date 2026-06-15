@@ -31,7 +31,7 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
             className="flex items-center gap-4 text-xl md:text-2xl text-gray-400 font-light"
           >
-            <p>Senior CS Student @ UofM</p>
+            <p>CS New Grad @ UofM</p>
             <div className="relative w-8 h-8">
               <Image
                 src="/assets/images/umich.png"
@@ -48,8 +48,9 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
             className="max-w-lg text-gray-400 leading-relaxed"
           >
-            I spend hours building automation tools just to save a few minutes of manual work. 
-            Big fan of building cool things, AI (where it actually makes sense), and clean code.
+            I spend hours building automation tools just to save a few minutes
+            of manual work. Big fan of building cool things, AI (where it
+            actually makes sense), and clean code.
           </motion.p>
 
           <motion.div
@@ -64,28 +65,28 @@ export default function Hero() {
         </div>
 
         {/* Visual Content - Subtle / Abstract or Image */}
-        <div className="relative h-[400px] md:h-[600px] flex items-center justify-center">
-            {/* Background blob/gradient for atmosphere */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-white/5 rounded-full blur-[100px] pointer-events-none" />
-            
-            <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 1, delay: 0.2 }}
-                className="relative w-64 h-64 md:w-96 md:h-96"
-            >
-                <div className="absolute inset-0 rounded-full border border-white/10" />
-                <div className="absolute inset-4 rounded-full border border-white/5" />
-                <div className="relative w-full h-full rounded-full overflow-hidden">
-                     <Image
-                        src="/assets/images/Headshot.png"
-                        alt="Shauryaveer Narwal"
-                        fill
-                        className="object-cover"
-                        priority
-                     />
-                </div>
-            </motion.div>
+        <div className="relative h-[480px] md:h-[640px] flex items-center justify-center">
+          {/* Background blob/gradient for atmosphere */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-white/5 rounded-full blur-[100px] pointer-events-none" />
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1, delay: 0.2 }}
+            className="relative w-80 md:w-96 aspect-[4/5]"
+          >
+            <div className="absolute inset-0 rounded-2xl border border-white/10" />
+            <div className="absolute inset-4 rounded-xl border border-white/5" />
+            <div className="relative w-full h-full rounded-2xl overflow-hidden">
+              <Image
+                src="/assets/images/headshot.png"
+                alt="Shauryaveer Narwal"
+                fill
+                className="object-cover"
+                priority
+              />
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>
