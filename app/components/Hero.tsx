@@ -79,7 +79,7 @@ export default function Hero() {
             <div className="absolute inset-4 rounded-xl border border-white/5" />
             <div className="relative w-full h-full rounded-2xl overflow-hidden">
               <Image
-                src="/assets/images/headshot.png"
+                src="/assets/images/Headshot.png"
                 alt="Shauryaveer Narwal"
                 fill
                 className="object-cover"
