@@ -2,17 +2,17 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { Github, ExternalLink } from "lucide-react";
+import { Github } from "lucide-react";
 
 const projects = [
   {
-    title: "ShopGPT",
+    title: "Router Log Diagnosis Agent",
     description:
-      "AI-powered shopping assistant that aggregates real-time deals and provides personalized recommendations using OpenAI.",
-    tags: ["Python", "Django", "React", "MongoDB", "OpenAI", "Firebase"],
-    link: "https://github.com/shaurya10n/shopping-assistant",
-    image: "/assets/images/shopgpt.png",
-    color: "bg-purple-900/20",
+      "Agentic pipeline that ingests router logs, filters noise, classifies severity, detects anomalies, retrieves manual context via RAG, and generates engineer-readable diagnoses. Inspired by my VVDN internship work, rebuilt as a public demo with no proprietary code.",
+    tags: ["FastAPI", "LangGraph", "Groq", "PostgreSQL", "pgvector", "Docker"],
+    link: "https://github.com/shaurya10n/log-diagnosis-agent",
+    image: "/assets/images/log.png",
+    color: "bg-emerald-900/20",
   },
   {
     title: "Tennis Meetup Bot",
@@ -62,7 +62,7 @@ export default function Projects() {
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-black/60 group-hover:bg-black/40 transition-colors duration-500" />
-                
+
                 {/* Floating Link Button */}
                 <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
                   <a

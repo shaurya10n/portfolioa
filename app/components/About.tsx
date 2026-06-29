@@ -50,16 +50,16 @@ export default function About() {
 
             <p>
               I&apos;m looking for new grad software engineering roles where I
-              can use AI to solve real-world problems — ideally building things
-              that are actually useful, not just better ad targeting.
+              can use AI to solve real-world problems (ideally building things
+              that are actually useful, not just better ad targeting).
             </p>
 
             <p>
               Outside of tech, I love lifting weights, hiking, and slowly
               getting better at snowboarding. One of my goals for 2026 is to
               read more, and right now I&apos;m working through <em>Dune</em> by
-              Frank Herbert after loving the movies (very excited for the third
-              movie!).
+              Frank Herbert; super excited for the third movie. I am also
+              learning to play the piano -just learned canon in d!
             </p>
           </div>
         </motion.div>
