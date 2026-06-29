@@ -8,7 +8,7 @@ const projects = [
   {
     title: "Router Log Diagnosis Agent",
     description:
-      "Agentic pipeline that ingests router logs, filters noise, classifies severity, detects anomalies, retrieves manual context via RAG, and generates engineer-readable diagnoses. Inspired by my VVDN internship work, rebuilt as a public demo with no proprietary code.",
+      "Agentic pipeline that filters router log noise, detects anomalies, and generates RAG-backed diagnoses; inspired by my VVDN internship work.",
     tags: ["FastAPI", "LangGraph", "Groq", "PostgreSQL", "pgvector", "Docker"],
     link: "https://github.com/shaurya10n/log-diagnosis-agent",
     image: "/assets/images/log.png",
@@ -78,7 +78,7 @@ export default function Projects() {
 
               <div className="p-8">
                 <h3 className="text-2xl font-bold mb-3">{project.title}</h3>
-                <p className="text-gray-400 mb-6 line-clamp-3">
+                <p className="text-gray-400 text-sm md:text-base mb-6">
                   {project.description}
                 </p>
                 <div className="flex flex-wrap gap-2">

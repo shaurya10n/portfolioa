@@ -59,7 +59,7 @@ export default function About() {
               getting better at snowboarding. One of my goals for 2026 is to
               read more, and right now I&apos;m working through <em>Dune</em> by
               Frank Herbert; super excited for the third movie. I am also
-              learning to play the piano -just learned canon in d!
+              learning to play the piano - just learned canon in d!
             </p>
           </div>
         </motion.div>
