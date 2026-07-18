@@ -4,10 +4,14 @@ import Projects from "./components/Projects";
 import Experience from "./components/Experience";
 import About from "./components/About";
 import Footer from "./components/Footer";
+import SiteBackground from "./components/SiteBackground";
+import Spotlight from "./components/Spotlight";
 
 export default function Home() {
   return (
-    <main className="bg-[#050505] min-h-screen text-white selection:bg-white/20">
+    <main className="relative min-h-screen text-foreground">
+      <SiteBackground />
+      <Spotlight />
       <Navbar />
       <Hero />
       <Projects />

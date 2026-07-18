@@ -1,87 +1,92 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Link from "next/link";
-import { useState } from "react";
+import { Menu } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+  SheetClose,
+} from "@/components/ui/sheet";
+
+const links = [
+  { name: "Home", href: "#home" },
+  { name: "Projects", href: "#projects" },
+  { name: "Experience", href: "#experience" },
+  { name: "About", href: "#about" },
+];
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-
-  const links = [
-    { name: "Home", href: "#home" },
-    { name: "Projects", href: "#projects" },
-    { name: "Experience", href: "#experience" },
-    { name: "About", href: "#about" },
-  ];
-
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 px-6 py-6 md:px-12 bg-black/80 backdrop-blur-md border-b border-white/10 transition-all duration-300">
-      <div className="flex justify-between items-center max-w-7xl mx-auto">
+    <nav className="fixed top-0 left-0 z-50 w-full border-b border-border/60 bg-background/70 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-12">
         <Link
           href="#home"
-          className="text-white text-xl font-bold tracking-tighter"
+          className="font-heading text-lg font-bold tracking-tight text-foreground transition-colors hover:text-primary"
         >
           SN
         </Link>
 
-        {/* Desktop Menu */}
-        <div className="hidden md:flex gap-8">
+        <div className="hidden items-center gap-1 md:flex">
           {links.map((link) => (
-            <Link
+            <Button
               key={link.name}
-              href={link.href}
-              className="text-white/70 hover:text-white transition-colors text-sm uppercase tracking-wider relative group"
+              variant="ghost"
+              size="sm"
+              nativeButton={false}
+              render={<Link href={link.href} />}
+              className="text-xs uppercase tracking-[0.15em] text-muted-foreground hover:text-foreground"
             >
               {link.name}
-              <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-white transition-all group-hover:w-full" />
-            </Link>
+            </Button>
           ))}
         </div>
 
-        {/* Mobile Menu Toggle */}
-        <button
-          className="md:hidden text-white z-50"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          <div className="space-y-2">
-            <span
-              className={`block w-8 h-0.5 bg-white transition-transform ${
-                isOpen ? "rotate-45 translate-y-2.5" : ""
-              }`}
-            />
-            <span
-              className={`block w-8 h-0.5 bg-white transition-opacity ${
-                isOpen ? "opacity-0" : ""
-              }`}
-            />
-            <span
-              className={`block w-8 h-0.5 bg-white transition-transform ${
-                isOpen ? "-rotate-45 -translate-y-2.5" : ""
-              }`}
-            />
-          </div>
-        </button>
-
-        {/* Mobile Menu */}
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="absolute top-0 left-0 w-full h-screen bg-black flex flex-col items-center justify-center gap-8 md:hidden"
+        <Sheet>
+          <SheetTrigger
+            render={
+              <Button
+                variant="ghost"
+                size="icon"
+                className="md:hidden"
+                aria-label="Open menu"
+              />
+            }
           >
-            {links.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                onClick={() => setIsOpen(false)}
-                className="text-white text-3xl font-bold tracking-tight hover:text-gray-400 transition-colors"
-              >
-                {link.name}
-              </Link>
-            ))}
-          </motion.div>
-        )}
+            <Menu className="size-5" />
+          </SheetTrigger>
+          <SheetContent
+            side="right"
+            className="border-border bg-background/95 backdrop-blur-xl"
+          >
+            <SheetHeader>
+              <SheetTitle className="font-heading text-left text-2xl font-bold tracking-tight">
+                Menu
+              </SheetTitle>
+            </SheetHeader>
+            <Separator className="my-2" />
+            <div className="flex flex-col gap-2 px-4 pb-8">
+              {links.map((link) => (
+                <SheetClose
+                  key={link.name}
+                  nativeButton={false}
+                  render={
+                    <Link
+                      href={link.href}
+                      className="font-heading rounded-lg px-3 py-3 text-2xl font-semibold tracking-tight text-foreground transition-colors hover:bg-muted hover:text-primary"
+                    />
+                  }
+                >
+                  {link.name}
+                </SheetClose>
+              ))}
+            </div>
+          </SheetContent>
+        </Sheet>
       </div>
     </nav>
   );

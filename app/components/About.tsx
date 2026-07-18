@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Reveal from "./Reveal";
 
 const interests = [
   {
@@ -23,25 +24,19 @@ const interests = [
 
 export default function About() {
   return (
-    <section id="about" className="py-32 px-6 md:px-12 bg-[#050505]">
-      <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-start">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="space-y-8"
-        >
+    <section id="about" className="relative px-6 py-28 md:px-12 md:py-36">
+      <div className="mx-auto grid max-w-7xl items-start gap-16 md:grid-cols-2">
+        <Reveal className="space-y-8">
           <div>
-            <h2 className="text-4xl md:text-6xl font-bold mb-4 tracking-tighter">
+            <h2 className="font-heading mb-4 text-4xl font-bold tracking-tight md:text-6xl">
               About Me
             </h2>
-            <p className="text-gray-400 text-lg">
-              <em>"one must imagine sisyphus happy"</em>
+            <p className="text-lg text-muted-foreground italic">
+              &ldquo;one must imagine sisyphus happy&rdquo;
             </p>
           </div>
 
-          <div className="space-y-4 text-gray-300 leading-relaxed text-lg">
+          <div className="space-y-5 text-base leading-relaxed text-foreground/80 md:text-lg">
             <p>
               I&apos;m a recent computer science graduate from the University of
               Michigan (Go Blue!). I&apos;ve lived in India, the UK, and South
@@ -62,41 +57,43 @@ export default function About() {
               learning to play the piano - just learned canon in d!
             </p>
           </div>
-        </motion.div>
+        </Reveal>
 
-        <div className="space-y-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            viewport={{ once: true }}
-          >
-            <h3 className="text-2xl font-bold mb-6">Touching Grass</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {interests.map((item, index) => (
-                <motion.div
-                  key={index}
-                  whileHover={{ y: -5 }}
-                  className={`relative aspect-[4/5] rounded-2xl overflow-hidden group ${index === 2 ? "sm:col-span-2 aspect-[16/9] sm:aspect-[2/1]" : ""}`}
-                >
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-90" />
-                  <div className="absolute bottom-0 left-0 p-6">
-                    <h4 className="text-xl font-bold text-white">
-                      {item.title}
-                    </h4>
-                    <p className="text-gray-300 text-sm">{item.desc}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
+        <Reveal delay={0.15} className="space-y-6">
+          <h3 className="font-heading text-2xl font-bold tracking-tight">
+            Touching Grass
+          </h3>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {interests.map((item, index) => (
+              <motion.div
+                key={item.title}
+                whileHover={{ y: -4 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                className={`group relative aspect-[4/5] overflow-hidden rounded-3xl border border-white/10 ${
+                  index === 2
+                    ? "sm:col-span-2 aspect-[16/9] sm:aspect-[2/1]"
+                    : ""
+                }`}
+              >
+                <Image
+                  src={item.image}
+                  alt={item.title}
+                  fill
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-5 md:p-6">
+                  <h4 className="font-heading text-xl font-bold text-foreground">
+                    {item.title}
+                  </h4>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {item.desc}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

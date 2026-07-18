@@ -1,51 +1,75 @@
 "use client";
 
 import { Github, Linkedin, Mail, Instagram } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
+
+const socials = [
+  {
+    href: "https://github.com/shaurya10n",
+    label: "GitHub",
+    icon: Github,
+  },
+  {
+    href: "https://linkedin.com/in/shauryaveer-narwal",
+    label: "LinkedIn",
+    icon: Linkedin,
+  },
+  {
+    href: "https://www.instagram.com/shaurya.narwal/",
+    label: "Instagram",
+    icon: Instagram,
+  },
+  {
+    href: "mailto:shauryan@umich.edu",
+    label: "Email",
+    icon: Mail,
+  },
+];
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="py-12 px-6 md:px-12 border-t border-white/10 bg-[#050505]">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-        <div className="text-center md:text-left">
-          <h3 className="font-bold text-xl tracking-tight mb-2">Shauryaveer Narwal</h3>
-          <p className="text-gray-500 text-sm">
-            &copy; {currentYear} All rights reserved.
-          </p>
-        </div>
+    <footer className="relative px-6 pb-12 md:px-12">
+      <div className="mx-auto max-w-7xl">
+        <Separator className="mb-10 bg-border/80" />
 
-        <div className="flex items-center gap-6">
-          <a
-            href="https://github.com/shaurya10n"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-400 hover:text-white transition-colors"
-          >
-            <Github size={20} />
-          </a>
-          <a
-            href="https://linkedin.com/in/shauryaveer-narwal"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-400 hover:text-white transition-colors"
-          >
-            <Linkedin size={20} />
-          </a>
-          <a
-            href="https://www.instagram.com/shaurya.narwal/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-400 hover:text-white transition-colors"
-          >
-            <Instagram size={20} />
-          </a>
-          <a
-            href="mailto:shauryan@umich.edu"
-            className="text-gray-400 hover:text-white transition-colors"
-          >
-            <Mail size={20} />
-          </a>
+        <div className="flex flex-col items-center justify-between gap-8 md:flex-row">
+          <div className="text-center md:text-left">
+            <h3 className="font-heading text-xl font-bold tracking-tight">
+              Shauryaveer Narwal
+            </h3>
+            <p className="mt-2 text-sm text-muted-foreground">
+              &copy; {currentYear} All rights reserved.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2">
+            {socials.map(({ href, label, icon: Icon }) => (
+              <Button
+                key={label}
+                variant="ghost"
+                size="icon"
+                nativeButton={false}
+                render={
+                  <a
+                    href={href}
+                    target={href.startsWith("mailto") ? undefined : "_blank"}
+                    rel={
+                      href.startsWith("mailto")
+                        ? undefined
+                        : "noopener noreferrer"
+                    }
+                    aria-label={label}
+                  />
+                }
+                className="text-muted-foreground hover:text-primary"
+              >
+                <Icon className="size-5" />
+              </Button>
+            ))}
+          </div>
         </div>
       </div>
     </footer>

@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 import React, { useRef } from "react";
+import { cn } from "@/lib/utils";
 
 interface Props {
   children: React.ReactNode;
@@ -51,7 +52,10 @@ export default function MagneticButton({
       onMouseLeave={handleMouseLeave}
       onClick={onClick}
       style={{ x: mouseX, y: mouseY }}
-      className={`relative inline-flex items-center justify-center overflow-hidden transition-colors duration-300 ${className}`}
+      className={cn(
+        "relative inline-flex items-center justify-center overflow-hidden transition-colors duration-300",
+        className
+      )}
     >
       {children}
     </motion.button>
