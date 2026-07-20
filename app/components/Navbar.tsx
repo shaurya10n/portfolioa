@@ -1,93 +1,109 @@
 "use client";
 
-import Link from "next/link";
-import { Menu } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-  SheetClose,
-} from "@/components/ui/sheet";
+import { useState } from "react";
+import { Menu, Moon, Sun, X } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { TABS, type TabId } from "./types";
+import { useTheme } from "./ThemeProvider";
 
-const links = [
-  { name: "Home", href: "#home" },
-  { name: "Projects", href: "#projects" },
-  { name: "Experience", href: "#experience" },
-  { name: "About", href: "#about" },
-];
+interface NavbarProps {
+  active: TabId;
+  onChange: (tab: TabId) => void;
+}
 
-export default function Navbar() {
+export default function Navbar({ active, onChange }: NavbarProps) {
+  const [open, setOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
+
+  const select = (tab: TabId) => {
+    onChange(tab);
+    setOpen(false);
+  };
+
   return (
-    <nav className="fixed top-0 left-0 z-50 w-full border-b border-border/60 bg-background/70 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-12">
-        <Link
-          href="#home"
-          className="font-heading text-lg font-bold tracking-tight text-foreground transition-colors hover:text-primary"
+    <header className="sticky top-0 z-50 border-b border-border/80 bg-background/90 backdrop-blur-md">
+      <div className="mx-auto grid h-14 max-w-3xl grid-cols-[1fr_auto_1fr] items-center px-5 sm:px-6">
+        <button
+          type="button"
+          onClick={() => select("home")}
+          className="font-heading justify-self-start text-[15px] font-semibold tracking-tight text-foreground transition-opacity hover:opacity-70"
         >
           SN
-        </Link>
+        </button>
 
-        <div className="hidden items-center gap-1 md:flex">
-          {links.map((link) => (
-            <Button
-              key={link.name}
-              variant="ghost"
-              size="sm"
-              nativeButton={false}
-              render={<Link href={link.href} />}
-              className="text-xs uppercase tracking-[0.15em] text-muted-foreground hover:text-foreground"
+        <nav
+          className="hidden items-center gap-0.5 sm:flex"
+          aria-label="Primary"
+        >
+          {TABS.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => select(tab.id)}
+              className={cn(
+                "rounded-md px-3 py-1.5 text-[13px] font-medium transition-colors",
+                active === tab.id
+                  ? "bg-secondary text-foreground"
+                  : "text-muted-foreground hover:text-foreground"
+              )}
             >
-              {link.name}
-            </Button>
+              {tab.label}
+            </button>
           ))}
-        </div>
+        </nav>
 
-        <Sheet>
-          <SheetTrigger
-            render={
-              <Button
-                variant="ghost"
-                size="icon"
-                className="md:hidden"
-                aria-label="Open menu"
-              />
+        <div className="col-start-3 flex items-center justify-end gap-1">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+            aria-label={
+              theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
             }
           >
-            <Menu className="size-5" />
-          </SheetTrigger>
-          <SheetContent
-            side="right"
-            className="border-border bg-background/95 backdrop-blur-xl"
+            {theme === "dark" ? (
+              <Sun className="size-4" />
+            ) : (
+              <Moon className="size-4" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            className="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground sm:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
           >
-            <SheetHeader>
-              <SheetTitle className="font-heading text-left text-2xl font-bold tracking-tight">
-                Menu
-              </SheetTitle>
-            </SheetHeader>
-            <Separator className="my-2" />
-            <div className="flex flex-col gap-2 px-4 pb-8">
-              {links.map((link) => (
-                <SheetClose
-                  key={link.name}
-                  nativeButton={false}
-                  render={
-                    <Link
-                      href={link.href}
-                      className="font-heading rounded-lg px-3 py-3 text-2xl font-semibold tracking-tight text-foreground transition-colors hover:bg-muted hover:text-primary"
-                    />
-                  }
-                >
-                  {link.name}
-                </SheetClose>
-              ))}
-            </div>
-          </SheetContent>
-        </Sheet>
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </div>
       </div>
-    </nav>
+
+      {open && (
+        <nav
+          className="border-t border-border px-5 py-3 sm:hidden"
+          aria-label="Mobile"
+        >
+          <div className="mx-auto flex max-w-3xl flex-col gap-1">
+            {TABS.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => select(tab.id)}
+                className={cn(
+                  "rounded-md px-3 py-2.5 text-left text-[15px] font-medium transition-colors",
+                  active === tab.id
+                    ? "bg-secondary text-foreground"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                )}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </nav>
+      )}
+    </header>
   );
 }

@@ -1,175 +1,163 @@
 "use client";
 
 import Image from "next/image";
-import { Badge } from "@/components/ui/badge";
-import Reveal from "./Reveal";
 
 const experiences = [
   {
     company: "VVDN Technologies",
     role: "Software Engineer Intern (AI/ML)",
-    date: "June 2025 – Aug 2025",
+    date: "Jun to Aug 2025",
     logo: "/assets/images/vvdn.jpg",
-    points: [
-      <>
-        Inherited existing log ingestion layer, taking primary responsibility
-        for building processing microservices and{" "}
-        <span className="font-semibold text-foreground">AI orchestration</span>
-      </>,
-      <>
-        Built{" "}
-        <span className="font-semibold text-foreground">agentic workflow</span>{" "}
-        platform using{" "}
-        <span className="font-semibold text-foreground">LangGraph</span> state
-        machine with conditional routing to analyze router logs, reducing
-        anomaly detection time from hours to minutes and accelerating issue
-        diagnosis for engineers
-      </>,
-      <>
-        Developed{" "}
-        <span className="font-semibold text-foreground">RAG pipeline</span> with{" "}
-        <span className="font-semibold text-foreground">
-          PostgreSQL/pgvector
-        </span>{" "}
-        and{" "}
-        <span className="font-semibold text-foreground">BERT classifier</span>{" "}
-        (85% accuracy) for SQL-backed retrieval over router manuals and
-        telemetry, filtering 98% of noisy logs before LLM calls, reducing
-        manual triage by 45%, and lowering projected inference costs by an
-        estimated $15K+/month
-      </>,
-      <>
-        Designed{" "}
-        <span className="font-semibold text-foreground">FastAPI</span>{" "}
-        microservices deployed on{" "}
-        <span className="font-semibold text-foreground">GCP Cloud Run</span> via{" "}
-        <span className="font-semibold text-foreground">Docker</span>, using{" "}
-        <span className="font-semibold text-foreground">GCP Pub/Sub</span> event
-        queues and automated{" "}
-        <span className="font-semibold text-foreground">CI/CD pipelines</span> to
-        support scalable, real-time log processing
-      </>,
+    context:
+      "Joined a team shipping tools for network engineers on high-volume router telemetry. Ingestion existed; usable signal did not.",
+    challenge:
+      "Noise drowned anomalies. Manual diagnosis took hours. Naive LLM calls would have been too slow and too expensive at production volume.",
+    system:
+      "Owned processing microservices and AI orchestration: LangGraph workflows, RAG over manuals/telemetry, BERT noise gate, FastAPI on GCP Cloud Run with Pub/Sub and Docker CI/CD.",
+    metrics: [
+      { value: "hrs → min", label: "Anomaly detection" },
+      { value: "~98%", label: "Noise filtered" },
+      { value: "~45%", label: "Less manual triage" },
+      { value: "$15K+/mo", label: "Projected savings" },
     ],
   },
   {
-    company: "College of Engineering — Michigan State University",
-    role: "Undergraduate Research Intern (Data Engineering)",
-    date: "May 2024 – Aug 2024",
+    company: "College of Engineering, MSU",
+    role: "Research Intern (Data Engineering)",
+    date: "May to Aug 2024",
     logo: "/assets/images/msu.png",
-    points: [
-      <>
-        Built automated{" "}
-        <span className="font-semibold text-foreground">Python</span> pipeline (
-        <span className="font-semibold text-foreground">
-          pandas, scikit-learn, openpyxl
-        </span>
-        ) processing spectroscopic Excel data with wavelength ratio analysis and
-        peak detection, cutting processing time by 95% and reducing analysis
-        from hours to minutes
-      </>,
-      <>
-        Applied{" "}
-        <span className="font-semibold text-foreground">K-means clustering</span>{" "}
-        and{" "}
-        <span className="font-semibold text-foreground">
-          statistical analysis
-        </span>{" "}
-        (
-        <span className="font-semibold text-foreground">SciPy, NumPy</span>) with
-        interactive data visualizations to accelerate interpretation of
-        biosensor experiments and improve identification of meaningful signal
-        patterns
-      </>,
+    context:
+      "Biosensor research group generating spectroscopic Excel datasets still analyzed largely by hand.",
+    challenge:
+      "Wavelength ratios and peak detection took hours per experiment, slowing what the sensors were actually saying.",
+    system:
+      "Python pipeline for spectroscopic processing, peak detection, K-means clustering, stats, and interactive visualizations.",
+    metrics: [
+      { value: "~95%", label: "Faster processing" },
+      { value: "hrs → min", label: "Analysis time" },
+      { value: "Auto", label: "Peak detection" },
     ],
   },
   {
-    company: "Geniemode (Tech Startup)",
+    company: "Geniemode",
     role: "Software Engineer Intern (Fullstack)",
-    date: "May 2023 – Aug 2023",
+    date: "May to Aug 2023",
     logo: "/assets/images/geniemode.png",
-    points: [
-      "Collaborated with 6-person development team to enhance global supply chain platform serving 10+ enterprise clients, including Zara and H&M, by implementing 5+ features that streamlined client workflows and platform usability",
-      <>
-        Optimized backend operations with{" "}
-        <span className="font-semibold text-foreground">Node.js</span> through
-        database query improvements and caching strategies, reducing API
-        response times by 40%; deployed on{" "}
-        <span className="font-semibold text-foreground">AWS</span> to improve
-        scalability and responsiveness for high-volume enterprise users
-      </>,
-      <>
-        Implemented mobile order tracking interface using{" "}
-        <span className="font-semibold text-foreground">React Native</span>,
-        enabling clients to monitor live shipment status across 500+ daily
-        orders and reducing dependency on manual status checks
-      </>,
+    context:
+      "Six-person eng team on a supply chain platform used by 10+ enterprise clients, including Zara and H&M.",
+    challenge:
+      "Slow APIs under load, clunky workflows, and no live shipment visibility without pinging ops.",
+    system:
+      "Shipped 5+ workflow features, optimized Node.js queries/caching, and built a React Native order-tracking interface.",
+    metrics: [
+      { value: "~40%", label: "Faster APIs" },
+      { value: "500+", label: "Daily orders tracked" },
+      { value: "5+", label: "Features shipped" },
     ],
   },
 ];
 
 export default function Experience() {
   return (
-    <section id="experience" className="relative px-6 py-28 md:px-12 md:py-36">
-      <div className="mx-auto max-w-4xl">
-        <Reveal className="mb-14">
-          <h2 className="font-heading mb-4 text-4xl font-bold tracking-tight md:text-6xl">
-            Experience
-          </h2>
-          <p className="text-lg text-muted-foreground">
-            My professional journey and achievements.
-          </p>
-        </Reveal>
+    <div>
+      <div className="mb-8 space-y-1">
+        <h2 className="font-heading text-xl font-semibold tracking-tight sm:text-2xl">
+          Experience
+        </h2>
+        <p className="text-[14px] text-muted-foreground">
+          Context, constraints, systems shipped, measurable impact.
+        </p>
+      </div>
 
-        <div className="relative ml-3 space-y-0 border-l border-border py-2 pl-8 md:ml-6 md:pl-12">
-          <div className="absolute top-0 left-0 h-full w-px overflow-hidden">
-            <div className="h-full w-full origin-top bg-gradient-to-b from-primary via-primary/40 to-transparent" />
-          </div>
+      <div className="relative">
+        <div
+          aria-hidden
+          className="absolute top-3 bottom-3 left-[19px] w-px bg-border sm:left-[23px]"
+        />
 
-          {experiences.map((exp, index) => (
-            <Reveal key={exp.company} delay={index * 0.1} className="relative pb-14 last:pb-0">
-              <div className="absolute -left-[41px] top-1 flex size-5 items-center justify-center rounded-full border border-primary/50 bg-background md:-left-[57px]">
-                <div className="size-1.5 rounded-full bg-primary" />
-              </div>
-
-              <div className="flex flex-col gap-5 md:flex-row md:gap-6">
-                <div className="relative size-12 shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-secondary/50 md:size-14">
+        {experiences.map((exp) => (
+          <article key={exp.company} className="relative pb-12 last:pb-0">
+            <div className="flex gap-4 sm:gap-5">
+              <div className="relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-background sm:size-12">
+                <div className="relative size-6 overflow-hidden rounded-md sm:size-7">
                   <Image
                     src={exp.logo}
-                    alt={exp.company}
+                    alt=""
                     fill
-                    className="object-contain p-1.5"
+                    className="object-contain"
                   />
                 </div>
+              </div>
 
-                <div className="min-w-0 flex-1">
-                  <h3 className="font-heading text-xl font-bold tracking-tight text-foreground md:text-2xl">
-                    {exp.role}
-                  </h3>
-                  <div className="mt-1.5 mb-5 flex flex-col gap-2 md:flex-row md:items-center md:gap-3">
-                    <span className="font-medium text-foreground/80">
-                      {exp.company}
-                    </span>
-                    <Badge
-                      variant="outline"
-                      className="w-fit rounded-full border-white/10 font-mono text-[11px] text-muted-foreground"
-                    >
+              <div className="min-w-0 flex-1 space-y-5 pt-1">
+                <div className="space-y-1">
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                    <h3 className="font-heading text-[16px] font-semibold tracking-tight sm:text-[17px]">
+                      {exp.role}
+                    </h3>
+                    <span className="font-mono text-[11px] tracking-wide text-muted-foreground">
                       {exp.date}
-                    </Badge>
+                    </span>
                   </div>
-                  <ul className="space-y-3 text-sm leading-relaxed text-muted-foreground md:text-base">
-                    {exp.points.map((point, i) => (
-                      <li key={i} className="relative pl-4">
-                        <span className="absolute top-[0.55em] left-0 size-1.5 rounded-full bg-primary/70" />
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="text-[13px] text-muted-foreground">
+                    {exp.company}
+                  </p>
+                </div>
+
+                <div className="space-y-4">
+                  {(
+                    [
+                      ["Context", exp.context],
+                      ["Challenge", exp.challenge],
+                      ["System built", exp.system],
+                    ] as const
+                  ).map(([label, text], i) => (
+                    <div
+                      key={label}
+                      className="grid gap-1 sm:grid-cols-[7.5rem_1fr] sm:gap-4"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono text-[10px] text-muted-foreground/70">
+                          0{i + 1}
+                        </span>
+                        <span className="font-mono text-[11px] font-medium tracking-[0.1em] text-muted-foreground uppercase">
+                          {label}
+                        </span>
+                      </div>
+                      <p className="text-[13px] leading-relaxed text-foreground/80">
+                        {text}
+                      </p>
+                    </div>
+                  ))}
+
+                  <div className="grid gap-2 sm:grid-cols-[7.5rem_1fr] sm:gap-4">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-[10px] text-muted-foreground/70">
+                        04
+                      </span>
+                      <span className="font-mono text-[11px] font-medium tracking-[0.1em] text-muted-foreground uppercase">
+                        Impact
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4">
+                      {exp.metrics.map((metric) => (
+                        <div key={metric.label} className="space-y-0.5">
+                          <p className="font-heading text-base font-semibold tracking-tight text-foreground">
+                            {metric.value}
+                          </p>
+                          <p className="text-[11px] leading-snug text-muted-foreground">
+                            {metric.label}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
-            </Reveal>
-          ))}
-        </div>
+            </div>
+          </article>
+        ))}
       </div>
-    </section>
+    </div>
   );
 }

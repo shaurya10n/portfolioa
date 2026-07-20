@@ -1,111 +1,196 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Image from "next/image";
-import { ArrowDown } from "lucide-react";
-import MagneticButton from "./MagneticButton";
+import { ArrowUpRight, Github, Linkedin } from "lucide-react";
+import type { TabId } from "./types";
 
-const ease = [0.22, 1, 0.36, 1] as const;
+interface HeroProps {
+  onNavigate: (tab: TabId) => void;
+}
 
-export default function Hero() {
+const currently = [
+  "Just graduated CS from University of Michigan",
+  "Building AI agents / backend systems",
+  "Looking for new grad SWE roles",
+];
+
+export default function Hero({ onNavigate }: HeroProps) {
   return (
-    <section
-      id="home"
-      className="relative flex min-h-screen flex-col justify-center overflow-hidden px-6 pt-24 pb-16 md:px-12"
-    >
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-12 md:grid-cols-2 md:gap-16">
-        <div className="z-10 space-y-6 md:space-y-8">
-          <motion.div
-            initial={{ opacity: 0, y: 36 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, ease }}
-            className="space-y-5 md:space-y-0"
-          >
-            {/* Mobile-only circular headshot above name */}
-            <div className="relative mx-auto size-44 overflow-hidden rounded-full border border-white/15 sm:size-48 md:hidden">
-              <Image
-                src="/assets/images/Headshot.png"
-                alt="Shauryaveer Narwal"
-                fill
-                className="object-cover object-top"
-                priority
-              />
-            </div>
-
-            <h1 className="font-heading text-center text-4xl leading-[0.95] font-extrabold tracking-tight sm:text-5xl md:text-left md:text-7xl lg:text-8xl">
-              Shauryaveer
-              <br />
-              <span className="text-muted-foreground">Narwal</span>
-            </h1>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.15, ease }}
-            className="flex items-center justify-center gap-3 text-lg text-steel md:justify-start md:text-xl"
-          >
-            <p>CS New Grad @ UofM</p>
-            <div className="relative h-7 w-7 shrink-0">
+    <div className="flex flex-col gap-7 sm:gap-8">
+      <div className="flex items-center gap-5 sm:gap-6">
+        <div className="relative size-24 shrink-0 overflow-hidden rounded-2xl border border-border sm:size-28">
+          <Image
+            src="/assets/images/headshot.jpeg"
+            alt="Shauryaveer Narwal"
+            fill
+            className="object-cover object-top"
+            priority
+          />
+        </div>
+        <div className="min-w-0 space-y-2">
+          <h1 className="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
+            Shauryaveer Narwal
+          </h1>
+          <p className="flex flex-wrap items-center gap-2 text-[15px] text-muted-foreground sm:text-base">
+            <span>CS Grad @ University of Michigan</span>
+            <span className="relative inline-block size-4 shrink-0">
               <Image
                 src="/assets/images/umich.png"
-                alt="University of Michigan"
+                alt=""
                 fill
                 className="object-contain"
               />
-            </div>
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.28, ease }}
-            className="mx-auto max-w-lg text-center text-base leading-relaxed text-muted-foreground md:mx-0 md:text-left md:text-lg"
-          >
-            I spend hours building automation tools just to save a few minutes
-            of manual work. Big fan of building cool things, AI (where it
-            actually makes sense), and clean code.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.4, ease }}
-            className="flex justify-center md:justify-start"
-          >
-            <MagneticButton className="group rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground hover:bg-primary/90">
-              <a href="#projects" className="inline-flex items-center gap-2">
-                View My Work
-                <ArrowDown className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" />
-              </a>
-            </MagneticButton>
-          </motion.div>
-        </div>
-
-        {/* Desktop-only large portrait */}
-        <div className="relative hidden h-[600px] items-center justify-center md:flex">
-          <div className="absolute top-1/2 left-1/2 h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/10 blur-3xl" />
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.2, ease }}
-            whileHover={{ y: -8 }}
-            className="group relative aspect-[4/5] w-96"
-          >
-            <div className="relative h-full w-full overflow-hidden rounded-[2.5rem] border border-white/10">
-              <Image
-                src="/assets/images/Headshot.png"
-                alt="Shauryaveer Narwal"
-                fill
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent" />
-            </div>
-          </motion.div>
+            </span>
+          </p>
         </div>
       </div>
-    </section>
+
+      <p className="max-w-xl text-[16px] leading-relaxed text-foreground/85">
+        I build backend systems and AI tooling that cut through noise. The kind
+        of automation that saves hours, not just minutes.
+      </p>
+
+      <div className="space-y-2.5">
+        <h2 className="font-mono text-[11px] font-medium tracking-[0.12em] text-muted-foreground uppercase">
+          Currently
+        </h2>
+        <ul className="space-y-1.5">
+          {currently.map((item) => (
+            <li
+              key={item}
+              className="flex items-start gap-2.5 text-[14px] text-foreground/80"
+            >
+              <span className="mt-[0.55em] size-1 shrink-0 rounded-full bg-foreground/40" />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={() => onNavigate("projects")}
+          className="inline-flex h-8 items-center gap-1.5 rounded-md bg-primary px-3 text-[13px] font-medium text-primary-foreground transition-opacity hover:opacity-90"
+        >
+          Projects
+          <ArrowUpRight className="size-3.5 opacity-70" />
+        </button>
+        <a
+          href="https://github.com/shaurya10n"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border px-3 text-[13px] font-medium text-foreground transition-colors hover:bg-secondary"
+        >
+          <Github className="size-3.5 opacity-60" />
+          GitHub
+        </a>
+        <a
+          href="https://linkedin.com/in/shauryaveer-narwal"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border px-3 text-[13px] font-medium text-foreground transition-colors hover:bg-secondary"
+        >
+          <Linkedin className="size-3.5 opacity-60" />
+          LinkedIn
+        </a>
+      </div>
+
+      <div className="border-t border-border pt-6">
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <h2 className="font-mono text-[11px] font-medium tracking-[0.12em] text-muted-foreground uppercase">
+            Featured
+          </h2>
+          <button
+            type="button"
+            onClick={() => onNavigate("projects")}
+            className="inline-flex items-center gap-1 text-[12px] text-muted-foreground transition-colors hover:text-foreground"
+          >
+            All projects
+            <ArrowUpRight className="size-3" />
+          </button>
+        </div>
+        <div className="space-y-4">
+          <button
+            type="button"
+            onClick={() => onNavigate("projects")}
+            className="group flex w-full items-stretch gap-3.5 text-left transition-opacity hover:opacity-90 sm:gap-4"
+          >
+            <div className="relative hidden aspect-[16/10] w-36 shrink-0 overflow-hidden rounded-md border border-border sm:block">
+              <Image
+                src="/assets/images/log.png"
+                alt=""
+                fill
+                className="object-cover opacity-85 transition-opacity group-hover:opacity-100"
+              />
+            </div>
+            <div className="min-w-0 flex-1 space-y-1.5 py-0.5">
+              <p className="font-heading text-[15px] font-semibold tracking-tight">
+                Router Log Diagnosis Agent
+              </p>
+              <p className="text-[13px] leading-relaxed text-muted-foreground">
+                Agentic pipeline that filters router log noise and produces
+                RAG-backed diagnoses in minutes instead of hours.
+              </p>
+              <p className="font-mono text-[11px] tracking-wide text-muted-foreground/80">
+                FastAPI · LangGraph · pgvector
+              </p>
+            </div>
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate("projects")}
+            className="group flex w-full items-stretch gap-3.5 text-left transition-opacity hover:opacity-90 sm:gap-4"
+          >
+            <div className="relative hidden aspect-[16/10] w-36 shrink-0 overflow-hidden rounded-md border border-border sm:block">
+              <Image
+                src="/assets/images/discord.png"
+                alt=""
+                fill
+                className="object-cover opacity-85 transition-opacity group-hover:opacity-100"
+              />
+            </div>
+            <div className="min-w-0 flex-1 space-y-1.5 py-0.5">
+              <p className="font-heading text-[15px] font-semibold tracking-tight">
+                Tennis Meetup Bot
+              </p>
+              <p className="text-[13px] leading-relaxed text-muted-foreground">
+                Discord matchmaking for 100+ players based on skill, location,
+                and availability.
+              </p>
+              <p className="font-mono text-[11px] tracking-wide text-muted-foreground/80">
+                Python · Discord.py · DynamoDB
+              </p>
+            </div>
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate("projects")}
+            className="group flex w-full items-stretch gap-3.5 text-left transition-opacity hover:opacity-90 sm:gap-4"
+          >
+            <div className="relative hidden aspect-[16/10] w-36 shrink-0 overflow-hidden rounded-md border border-border sm:block">
+              <Image
+                src="/assets/images/shopgpt.png"
+                alt=""
+                fill
+                className="object-cover opacity-85 transition-opacity group-hover:opacity-100"
+              />
+            </div>
+            <div className="min-w-0 flex-1 space-y-1.5 py-0.5">
+              <p className="font-heading text-[15px] font-semibold tracking-tight">
+                ShopGPT
+              </p>
+              <p className="text-[13px] leading-relaxed text-muted-foreground">
+                Recreation of a sophomore AI club project: natural-language
+                Amazon product discovery with price constraints.
+              </p>
+              <p className="font-mono text-[11px] tracking-wide text-muted-foreground/80">
+                React · Vite · Groq
+              </p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }
