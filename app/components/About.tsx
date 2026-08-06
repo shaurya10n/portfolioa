@@ -5,12 +5,12 @@ import Image from "next/image";
 const interests = [
   {
     title: "Gym",
-    desc: "Powerlifting and bodybuilding for fun",
+    desc: "Powerlifting and bodybuilding.",
     image: "/assets/images/gym.jpeg",
   },
   {
     title: "Hiking",
-    desc: "Nature and new places",
+    desc: "Nature and new places.",
     image: "/assets/images/hike.jpeg",
   },
   {
@@ -22,57 +22,42 @@ const interests = [
 
 export default function About() {
   return (
-    <div className="space-y-10">
-      <div className="space-y-5">
-        <div className="space-y-2">
-          <h2 className="font-heading text-xl font-semibold tracking-tight sm:text-2xl">
-            About
-          </h2>
-          <p className="text-[15px] text-muted-foreground italic">
-            &ldquo;one must imagine sisyphus happy&rdquo;
-          </p>
-        </div>
+    <div className="space-y-section">
+      <div className="space-y-loose">
+        <h2 className="font-heading text-section font-semibold">About</h2>
 
-        <div className="max-w-xl space-y-4 text-[15px] leading-relaxed text-foreground/80">
+        <div className="max-w-prose space-y-relaxed text-body text-foreground">
           <p>
-            Recent CS grad from the University of Michigan (Go Blue!). Grew up
-            across India, the UK, and South Africa, and I&apos;m now based in
-            the U.S.
+            CS grad from the University of Michigan. Grew up between India, the
+            UK, and South Africa, now based in the U.S.
           </p>
           <p>
-            Looking for new grad software roles where AI solves real problems.
-            Useful systems, not just better ad targeting.
-          </p>
-          <p>
-            Outside of tech: lifting, hiking, and slowly improving at
-            snowboarding. Reading <em>Dune</em> this year (excited for the third
-            movie), and learning piano. Just picked up Canon in D.
+            Most interested in systems that have to keep working after the
+            demo.
           </p>
         </div>
       </div>
 
-      <div className="space-y-3">
-        <h3 className="font-mono text-[11px] font-medium tracking-[0.12em] text-muted-foreground uppercase">
+      <div className="space-y-relaxed">
+        <h3 className="label-caps text-meta text-muted-foreground">
           Touching grass
         </h3>
-        <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+        <div className="grid grid-cols-3 gap-normal sm:gap-relaxed">
           {interests.map((item) => (
-            <div key={item.title} className="group space-y-2">
+            <div key={item.title} className="space-y-tight">
               <div className="relative aspect-[4/5] overflow-hidden rounded-md border border-border">
                 <Image
                   src={item.image}
                   alt={item.title}
                   fill
-                  className="object-cover opacity-90 transition-opacity duration-300 group-hover:opacity-100"
+                  className="object-cover"
                 />
               </div>
-              <div>
-                <p className="text-[13px] font-medium text-foreground/90">
+              <div className="space-y-tight">
+                <p className="text-meta font-medium text-foreground">
                   {item.title}
                 </p>
-                <p className="text-[12px] leading-snug text-muted-foreground">
-                  {item.desc}
-                </p>
+                <p className="text-micro text-muted-foreground">{item.desc}</p>
               </div>
             </div>
           ))}

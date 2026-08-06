@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
-import { Outfit, Source_Sans_3, Geist_Mono } from "next/font/google";
+import { Fraunces, Source_Sans_3, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "./components/ThemeProvider";
 import "./globals.css";
 
-const outfit = Outfit({
+/*
+ * Fraunces is the display face. SOFT and WONK are deliberately NOT shipped:
+ * both default to 0 — the low-softness, low-wonk cut we want — so carrying the
+ * axes would only add delta data. `opsz` stays so the browser optically sizes
+ * headings automatically via the default `font-optical-sizing: auto`.
+ */
+const fraunces = Fraunces({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  axes: ["opsz"],
 });
 
 const sourceSans = Source_Sans_3({
@@ -21,52 +27,56 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Shauryaveer Narwal | Portfolio",
+  title: "Shauryaveer Narwal",
   description:
-    "CS New Grad @ University of Michigan. Backend, AI infrastructure, and systems that actually help people.",
+    "Backend systems and AI tooling. Mostly the unglamorous infrastructure between a model and something useful.",
 };
 
-/* Inline so first paint is dark before React hydrates. Mirrors ThemeProvider tokens. */
+/*
+ * Inline so first paint is correct before React hydrates.
+ * SOURCE OF TRUTH #3 of 3 — must match the :root block in app/globals.css and
+ * darkVars / lightVars in app/components/ThemeProvider.tsx exactly.
+ */
 const themeInitScript = `(() => {
   const dark = {
-    "--background": "oklch(0.15 0.015 255)",
-    "--foreground": "oklch(0.94 0.01 250)",
-    "--card": "oklch(0.18 0.018 255)",
-    "--card-foreground": "oklch(0.94 0.01 250)",
-    "--popover": "oklch(0.17 0.016 255)",
-    "--popover-foreground": "oklch(0.94 0.01 250)",
-    "--primary": "oklch(0.92 0.01 250)",
-    "--primary-foreground": "oklch(0.18 0.02 255)",
-    "--secondary": "oklch(0.22 0.02 255)",
-    "--secondary-foreground": "oklch(0.92 0.01 250)",
-    "--muted": "oklch(0.22 0.018 255)",
-    "--muted-foreground": "oklch(0.68 0.02 250)",
-    "--accent": "oklch(0.24 0.02 255)",
-    "--accent-foreground": "oklch(0.94 0.01 250)",
+    "--background": "oklch(0.15 0.008 80)",
+    "--foreground": "oklch(0.94 0.006 80)",
+    "--card": "oklch(0.18 0.009 80)",
+    "--card-foreground": "oklch(0.94 0.006 80)",
+    "--popover": "oklch(0.17 0.008 80)",
+    "--popover-foreground": "oklch(0.94 0.006 80)",
+    "--primary": "oklch(0.92 0.006 80)",
+    "--primary-foreground": "oklch(0.18 0.01 80)",
+    "--secondary": "oklch(0.22 0.01 80)",
+    "--secondary-foreground": "oklch(0.92 0.006 80)",
+    "--muted": "oklch(0.22 0.009 80)",
+    "--muted-foreground": "oklch(0.76 0.012 80)",
+    "--accent": "oklch(0.24 0.01 80)",
+    "--accent-foreground": "oklch(0.94 0.006 80)",
     "--destructive": "oklch(0.65 0.18 25)",
-    "--border": "oklch(0.85 0.02 250 / 14%)",
-    "--input": "oklch(0.85 0.02 250 / 16%)",
-    "--ring": "oklch(0.7 0.04 250)",
+    "--border": "oklch(0.85 0.012 80 / 14%)",
+    "--input": "oklch(0.85 0.012 80 / 16%)",
+    "--ring": "oklch(0.78 0.03 80)",
   };
   const light = {
-    "--background": "oklch(0.985 0.004 250)",
-    "--foreground": "oklch(0.22 0.02 260)",
+    "--background": "oklch(0.985 0.004 80)",
+    "--foreground": "oklch(0.22 0.012 80)",
     "--card": "oklch(1 0 0)",
-    "--card-foreground": "oklch(0.22 0.02 260)",
+    "--card-foreground": "oklch(0.22 0.012 80)",
     "--popover": "oklch(1 0 0)",
-    "--popover-foreground": "oklch(0.22 0.02 260)",
-    "--primary": "oklch(0.28 0.04 255)",
-    "--primary-foreground": "oklch(0.99 0.002 250)",
-    "--secondary": "oklch(0.96 0.008 250)",
-    "--secondary-foreground": "oklch(0.28 0.03 255)",
-    "--muted": "oklch(0.955 0.006 250)",
-    "--muted-foreground": "oklch(0.48 0.02 255)",
-    "--accent": "oklch(0.95 0.01 250)",
-    "--accent-foreground": "oklch(0.24 0.03 255)",
+    "--popover-foreground": "oklch(0.22 0.012 80)",
+    "--primary": "oklch(0.26 0.018 80)",
+    "--primary-foreground": "oklch(0.99 0.002 80)",
+    "--secondary": "oklch(0.955 0.008 80)",
+    "--secondary-foreground": "oklch(0.26 0.015 80)",
+    "--muted": "oklch(0.95 0.007 80)",
+    "--muted-foreground": "oklch(0.44 0.015 80)",
+    "--accent": "oklch(0.94 0.01 80)",
+    "--accent-foreground": "oklch(0.24 0.015 80)",
     "--destructive": "oklch(0.55 0.2 25)",
-    "--border": "oklch(0.9 0.01 255)",
-    "--input": "oklch(0.9 0.01 255)",
-    "--ring": "oklch(0.45 0.05 255)",
+    "--border": "oklch(0.89 0.008 80)",
+    "--input": "oklch(0.89 0.008 80)",
+    "--ring": "oklch(0.42 0.03 80)",
   };
   try {
     const stored = localStorage.getItem("theme");
@@ -102,7 +112,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body
-        className={`${outfit.variable} ${sourceSans.variable} ${geistMono.variable} antialiased`}
+        className={`${fraunces.variable} ${sourceSans.variable} ${geistMono.variable} antialiased`}
       >
         <ThemeProvider>{children}</ThemeProvider>
       </body>
