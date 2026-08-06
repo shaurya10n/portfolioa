@@ -2,40 +2,34 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Fallback tokens (JS applyTheme overrides these at runtime). Dark by default. */
+/*
+ * Color tokens are duplicated in THREE places and must stay in sync:
+ *   1. this :root block (fallback / pre-hydration)
+ *   2. darkVars / lightVars in app/components/ThemeProvider.tsx
+ *   3. the anti-FOUC script string in app/layout.tsx
+ * Neutrals are warm (hue 80) at very low chroma — paper and ink, not screen blue.
+ * There is no accent color; hierarchy comes from size and weight.
+ */
 :root {
-  --background: oklch(0.15 0.015 255);
-  --foreground: oklch(0.94 0.01 250);
-  --card: oklch(0.18 0.018 255);
-  --card-foreground: oklch(0.94 0.01 250);
-  --popover: oklch(0.17 0.016 255);
-  --popover-foreground: oklch(0.94 0.01 250);
-  --primary: oklch(0.92 0.01 250);
-  --primary-foreground: oklch(0.18 0.02 255);
-  --secondary: oklch(0.22 0.02 255);
-  --secondary-foreground: oklch(0.92 0.01 250);
-  --muted: oklch(0.22 0.018 255);
-  --muted-foreground: oklch(0.68 0.02 250);
-  --accent: oklch(0.24 0.02 255);
-  --accent-foreground: oklch(0.94 0.01 250);
+  --background: oklch(0.15 0.008 80);
+  --foreground: oklch(0.94 0.006 80);
+  --card: oklch(0.18 0.009 80);
+  --card-foreground: oklch(0.94 0.006 80);
+  --popover: oklch(0.17 0.008 80);
+  --popover-foreground: oklch(0.94 0.006 80);
+  --primary: oklch(0.92 0.006 80);
+  --primary-foreground: oklch(0.18 0.01 80);
+  --secondary: oklch(0.22 0.01 80);
+  --secondary-foreground: oklch(0.92 0.006 80);
+  --muted: oklch(0.22 0.009 80);
+  --muted-foreground: oklch(0.76 0.012 80);
+  --accent: oklch(0.24 0.01 80);
+  --accent-foreground: oklch(0.94 0.006 80);
   --destructive: oklch(0.65 0.18 25);
-  --border: oklch(0.85 0.02 250 / 14%);
-  --input: oklch(0.85 0.02 250 / 16%);
-  --ring: oklch(0.7 0.04 250);
+  --border: oklch(0.85 0.012 80 / 14%);
+  --input: oklch(0.85 0.012 80 / 16%);
+  --ring: oklch(0.78 0.03 80);
   --radius: 0.5rem;
-  --chart-1: oklch(0.7 0.05 250);
-  --chart-2: oklch(0.6 0.04 240);
-  --chart-3: oklch(0.5 0.03 250);
-  --chart-4: oklch(0.4 0.025 250);
-  --chart-5: oklch(0.32 0.02 250);
-  --sidebar: oklch(0.16 0.015 255);
-  --sidebar-foreground: oklch(0.94 0.01 250);
-  --sidebar-primary: oklch(0.92 0.01 250);
-  --sidebar-primary-foreground: oklch(0.18 0.02 255);
-  --sidebar-accent: oklch(0.24 0.02 255);
-  --sidebar-accent-foreground: oklch(0.94 0.01 250);
-  --sidebar-border: oklch(0.85 0.02 250 / 14%);
-  --sidebar-ring: oklch(0.7 0.04 250);
   color-scheme: dark;
 }
 
@@ -58,40 +52,86 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+
   --font-sans: var(--font-body);
   --font-heading: var(--font-display);
   --font-mono: var(--font-geist-mono);
+
+  /*
+   * Type scale — six steps on ~1.3: 12 / 14 / 17 / 22 / 30 / 44.
+   * `--text-*: initial` clears Tailwind's default sizes so these six are the
+   * ONLY type sizes that exist. text-sm / text-base / text-xl no longer resolve;
+   * that is deliberate, and it is what keeps the scale from drifting.
+   */
+  --text-*: initial;
+
+  --text-micro: 0.75rem; /* 12 */
+  --text-micro--line-height: 1.4;
+
+  --text-meta: 0.875rem; /* 14 */
+  --text-meta--line-height: 1.6;
+
+  --text-body: 1.0625rem; /* 17 */
+  --text-body--line-height: 1.6;
+
+  --text-title: 1.375rem; /* 22 */
+  --text-title--line-height: 1.25;
+  --text-title--letter-spacing: -0.015em;
+
+  --text-section: 1.875rem; /* 30 */
+  --text-section--line-height: 1.15;
+  --text-section--letter-spacing: -0.02em;
+
+  --text-display: 2.75rem; /* 44 */
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.025em;
+
+  /*
+   * Spacing rhythm — strict 4px baseline: 8 / 12 / 16 / 24 / 40 / 64.
+   * Use these named steps for ALL vertical and layout rhythm
+   * (gap / space-y / p / m). Nothing between them.
+   *
+   * Named tight→section rather than xs→2xl on purpose: `max-w-*` resolves the
+   * spacing namespace BEFORE the container namespace, so a `--spacing-xl` would
+   * silently turn `max-w-xl` into 2.5rem. These names cannot collide.
+   *
+   * Tailwind's numeric scale is intentionally left intact for component
+   * dimensions (size-4 icons, h-14 header) — those are not rhythm decisions.
+   */
+  --spacing-tight: 0.5rem; /* 8 */
+  --spacing-snug: 0.75rem; /* 12 */
+  --spacing-normal: 1rem; /* 16 */
+  --spacing-relaxed: 1.5rem; /* 24 */
+  --spacing-loose: 2.5rem; /* 40 */
+  --spacing-section: 4rem; /* 64 */
+
+  /* Measure for running prose — roughly 62 characters at --text-body. */
+  --container-prose: 62ch;
+
   --radius-sm: calc(var(--radius) * 0.75);
   --radius-md: var(--radius);
   --radius-lg: calc(var(--radius) * 1.25);
   --radius-xl: calc(var(--radius) * 1.5);
   --radius-2xl: calc(var(--radius) * 2);
-  --radius-3xl: calc(var(--radius) * 2.5);
-  --radius-4xl: calc(var(--radius) * 3);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    font-size: var(--text-body);
+    line-height: 1.6;
     overflow-x: hidden;
     text-rendering: optimizeLegibility;
+  }
+
+  /* One visible focus treatment for every interactive element. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 
   ::selection {
@@ -100,8 +140,33 @@
   }
 }
 
+/*
+ * Fraunces. SOFT and WONK are not shipped, so the face renders at their
+ * defaults of 0 — low softness, low wonk. `opsz` is shipped and left to
+ * font-optical-sizing: auto, so a 44px name and a 22px title get properly
+ * drawn cuts rather than one outline scaled twice.
+ */
+/*
+ * Reference --font-display, NOT the --font-heading theme alias. `@theme inline`
+ * substitutes theme values directly into generated utilities and never emits
+ * them as custom properties, so var(--font-heading) resolves to nothing here
+ * and the whole declaration would be dropped. --font-display is the real
+ * property next/font sets on <body>.
+ */
 .font-heading {
-  font-family: var(--font-heading), var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+}
+
+/*
+ * Micro labels — small-caps sans. Mono is reserved for stack lists, where the
+ * text is genuinely code, so these read as typography rather than as data.
+ */
+.label-caps {
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-variant-caps: all-small-caps;
+  font-feature-settings: "c2sc", "smcp";
+  font-weight: 600;
+  letter-spacing: 0.08em;
 }
 
 ::-webkit-scrollbar {
@@ -111,9 +176,22 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: oklch(0.35 0.02 255);
+  background: var(--border);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.45 0.025 255);
+  background: var(--muted-foreground);
+}
+
+/* Framer Motion animates inline styles, so page.tsx also guards via
+   useReducedMotion(). This covers CSS transitions and animations. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

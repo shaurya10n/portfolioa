@@ -29,12 +29,12 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="mt-auto border-t border-border/80">
-      <div className="mx-auto flex max-w-3xl flex-col items-start justify-between gap-4 px-5 py-6 sm:flex-row sm:items-center sm:px-6">
-        <p className="text-[13px] text-muted-foreground">
-          © {currentYear} Shauryaveer Narwal
+    <footer className="mt-auto border-t border-border">
+      <div className="mx-auto flex max-w-3xl flex-col items-start justify-between gap-normal px-normal py-loose sm:flex-row sm:items-center sm:px-relaxed">
+        <p className="text-meta text-muted-foreground">
+          © {currentYear} Shauryaveer Narwal. Deployed by pushing to main.
         </p>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-tight">
           {socials.map(({ href, label, icon: Icon }) => (
             <a
               key={label}

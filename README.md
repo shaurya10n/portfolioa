@@ -1,7 +1,13 @@
 # Portfolio
 
-My personal portfolio site. I'm a recent Computer Science graduate from the University of Michigan, and this is where I showcase my experience, projects, and background as I look for new grad software engineering roles.
+My personal site — experience, projects, and background.
 
-**Live site:** [shauryaveernarwal.com](https://shauryaveernarwal.com)
+**Live:** [shauryaveernarwal.com](https://shauryaveernarwal.com)
 
-Built with Next.js, React, TypeScript, and Tailwind CSS.
+Next.js, TypeScript, Tailwind. Static export, deployed to GitHub Pages on push to `main`.
+
+```bash
+npm run dev          # local
+npm run build        # static export to out/
+npm run check:theme  # verify the theme tokens duplicated across three files still match
+```
